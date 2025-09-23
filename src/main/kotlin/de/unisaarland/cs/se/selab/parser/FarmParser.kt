@@ -4,7 +4,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -14,7 +13,6 @@ import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.Result
 
 /**
 Responsible for Parsing and Validating the Farms
@@ -26,7 +24,6 @@ class FarmParser(private var data: SimulationData) {
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val machineNames: MutableSet<String> = mutableSetOf()
     private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
-    val filename = "farms.json"
 
     /**
      * Parses the main JSON string for farm data.
@@ -37,26 +34,16 @@ class FarmParser(private var data: SimulationData) {
         val validator = Validator.create(schema, ValidatorConfig())
         val jsonInstance = JsonParser(jsonString).parse()
         val failure = validator.validate(jsonInstance)
-        if (failure != null) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
+        if (failure != null) return false
+
         val root = JSONObject(jsonString)
         val farmsArray = root.getJSONArray("farms")
-        if (farmsArray.isEmpty) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
-        val success = parseFarms(farmsArray)
-        if (!success) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
+        if (farmsArray.isEmpty) return false
+
+        if (!parseFarms(farmsArray)) return false
 
         data.machinesById.putAll(machinesById)
         data.sowingPlansById.putAll(sowingPlansById)
-
-        Logger.logInitializeInfoValid(filename)
         return true
     }
 
@@ -64,7 +51,7 @@ class FarmParser(private var data: SimulationData) {
         val newFarms = mutableListOf<Farm>()
         for (i in 0 until farms.length()) {
             val farmJson = farms.getJSONObject(i)
-            val farm = validateAndCreateFarm(farmJson).getOrNull() ?: return false
+            val farm = validateAndCreateFarm(farmJson) ?: return false
             newFarms.add(farm)
         }
         for (farm in newFarms) {
@@ -76,9 +63,8 @@ class FarmParser(private var data: SimulationData) {
         }
         return true
     }
-    private fun validateAndCreateFarm(farm: JSONObject): Result<Farm> {
+    private fun validateAndCreateFarm(farm: JSONObject): Farm? {
         val errors = mutableListOf<String>()
-        // check if the set of keys are same in the file as they should be
         val requiredKeysFarm = setOf(
             "id",
             "name",
@@ -89,68 +75,63 @@ class FarmParser(private var data: SimulationData) {
             "sowingPlans"
         )
         if (!farm.keySet().containsAll(requiredKeysFarm)) {
-            errors.add("Invalid JSON File")
+            errors.add("Missing Required Farm Keys")
         }
 
         val id = farm.getInt("id")
         val name = farm.getString("name")
-        if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
-            errors.add("Invalid Farm ID Or Duplicate Farm Id")
-        }
+        if (id < 0 || data.farmsById.containsKey(id)) {
+            errors.add("Invalid or Duplicate Key")
+        } // Unique key and valid key check
+
         if (!farmIds.add(id)) {
-            errors.add("Duplicate Farm ID $id")
+            errors.add("Duplicate Farm Id (Same File)")
         }
-        if (!farmNames.add(name)) { // Unique name check
-            errors.add("Farm name $name is not Unique")
-        }
+        if (!farmNames.add(name)) {
+            errors.add("Duplicate Farm Name")
+        } // Unique name check
 
         // Farm must own at least one field or plantation tile
-        val farmsteadIds = farm.getJSONArray("farmsteads").map {
-            (it ?: error("null value in farmsteads list")) as Int
-        }
-        val fieldIds = farm.getJSONArray("fields").map {
-            (it ?: error("null value in fields list")) as Int
-        }
-        val plantationIds = farm.getJSONArray("plantations").map {
-            (it ?: error("null value in plantations list")) as Int
-        }
-        val machineArray = farm.getJSONArray(MACHINES)
+        val farmsteadIds = farm.optJSONArray("farmsteads")?.mapNotNull { it as? Int }.orEmpty() // can be empty
+        val fieldIds = farm.optJSONArray("fields")?.mapNotNull { it as? Int }.orEmpty()
+        val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
+        val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
-            errors.add("A Farm Must Contain At Least One Field Or Plantation Tile")
+            errors.add("Farm must contain at least one field or plantation")
         }
-        if (machineArray.isEmpty) { // A Farm must own at least 1 Machine
-            errors.add("A Farm must own at least one machine")
-        }
-
-        if (errors.isNotEmpty()) return Result.failure(IllegalArgumentException(errors.joinToString("; ")))
+        if (machineArray.isEmpty) {
+            errors.add("Farm must own at least one machine")
+        } // A Farm must own at least 1 Machine
 
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
-
-        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) ||
-            !validateFieldsExist(id, fieldIds, allFarmTiles) ||
-            !validatePlantationsExist(id, plantationIds, allFarmTiles)
-        ) {
-            return Result.failure(IllegalArgumentException("Invalid Tiles For Farm $id"))
+        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles)) {
+            errors.add("Invalid farmstead tiles")
+        }
+        if (!validateFieldsExist(id, fieldIds, allFarmTiles)) {
+            errors.add("Invalid field tiles")
+        }
+        if (!validatePlantationsExist(id, plantationIds, allFarmTiles)) {
+            errors.add("Invalid plantation tiles")
         }
 
-        val (machines, sowingPlans) = parseMachinesPlans(farm).getOrElse { return Result.failure(it) }
-
-        if (!validateMachinesLocation(machines, allFarmTiles) || !canPlanBeSowed(machines, sowingPlans)) {
-            return Result.failure(ParserException("properties mismatch"))
+        if (errors.isNotEmpty()) {
+            return null
         }
 
-        return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
+        val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
+        if (!validateMachinesLocation(machines, allFarmTiles)) return null
+        if (!canPlanBeSowed(machines, sowingPlans)) return null
+
+        return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
     private fun parseMachinesPlans(farm: JSONObject):
-        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>> {
-        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
-            .getOrElse { return Result.failure(it) }
-        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
-            .getOrElse { return Result.failure(it) }
-        return Result.success(Pair(machines, sowingPlans))
+        Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>? {
+        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES)) ?: return null
+        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS)) ?: return null
+        return Pair(machines, sowingPlans)
     }
 
     // All three functions ensure that the tile IDs listed in the farms.json file for a particular farm are valid.
@@ -205,33 +186,33 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-    private fun parseMachines(machines: JSONArray): Result<MutableList<Machine>> {
+    private fun parseMachines(machines: JSONArray): MutableList<Machine>? {
         val machinesOfTheFarm = mutableListOf<Machine>()
         machines.forEach { machine ->
             if (machine is JSONObject) {
-                val newMachine = validateAndCreateMachine(machine).getOrElse { return Result.failure(it) }
+                val newMachine = validateAndCreateMachine(machine) ?: return null
                 if (newMachine.id in this.machinesById.keys || newMachine.name in this.machineNames) {
-                    return Result.failure(ParserException("machine with same id or name"))
+                    return null
                 }
                 machinesOfTheFarm.add(newMachine)
                 machinesById[newMachine.id] = newMachine
                 machineNames.add(newMachine.name)
             } else {
-                return Result.failure(ParserException("machine is not a JSONObject"))
+                return null
             }
         }
         machinesOfTheFarm.sortBy { it.id }
-        return Result.success(machinesOfTheFarm)
+        return machinesOfTheFarm
     }
 
-    private fun validateAndCreateMachine(machine: JSONObject): Result<Machine> {
+    private fun validateAndCreateMachine(machine: JSONObject): Machine? {
         val location = machine.getInt(JsonKeys.LOCATION)
         val name = machine.getString(JsonKeys.NAME)
 //        if (name.isBlank()) {
 //            return Result.failure(ParserException("name is blank"))
 //        }
         val tile = data.tilesById[location]
-            ?: return Result.failure(ParserException("machine with invalid location"))
+            ?: return null
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
         val actionList = MutableList(actionArray.length()) { i ->
             enumValueOf<ActionType>(actionArray.getString(i))
@@ -240,18 +221,16 @@ class FarmParser(private var data: SimulationData) {
         val plantList = MutableList(plantArray.length()) { i ->
             enumValueOf<PlantType>(plantArray.getString(i))
         }.toSet()
-        return Result.success(
-            Machine(
-                machine.getInt(JsonKeys.ID),
-                name,
-                actionList,
-                plantList,
-                machine.getInt(JsonKeys.DURATION),
-                tile,
-                tile,
-                -1,
-                true
-            )
+        return Machine(
+            machine.getInt(JsonKeys.ID),
+            name,
+            actionList,
+            plantList,
+            machine.getInt(JsonKeys.DURATION),
+            tile,
+            tile,
+            -1,
+            true
         )
     }
 
@@ -269,36 +248,36 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-    private fun parseSowingPlans(plans: JSONArray): Result<MutableMap<Int, MutableList<SowingPlan>>> {
+    private fun parseSowingPlans(plans: JSONArray): MutableMap<Int, MutableList<SowingPlan>>? {
         val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
         plans.forEach { plan ->
             if (plan is JSONObject) {
-                val newPlan = validateAndCreateSowingPlan(plan).getOrElse { return Result.failure(it) }
+                val newPlan = validateAndCreateSowingPlan(plan) ?: return null
                 if (newPlan.id in sowingPlansById.keys) {
-                    return Result.failure(ParserException("sowing plan with same id already exists"))
+                    return null
                 }
                 sowingPlansById[newPlan.id] = newPlan
                 plansOfTheFarm.getOrPut(newPlan.tick) { mutableListOf() }.add(newPlan)
             } else {
-                return Result.failure(ParserException("plan is not JSONObject"))
+                return null
             }
         }
         plansOfTheFarm.values.forEach { plan ->
             plan.sortBy { it.id }
         }
-        return Result.success(plansOfTheFarm)
+        return plansOfTheFarm
     }
 
-    private fun validateAndCreateSowingPlan(plan: JSONObject): Result<SowingPlan> {
+    private fun validateAndCreateSowingPlan(plan: JSONObject): SowingPlan? {
         val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
         val fields = if (plan.has(JsonKeys.FIELDS)) {
             val fieldsIdArray = plan.getJSONArray(JsonKeys.FIELDS)
             val fieldsList = mutableListOf<Tile>()
             fieldsIdArray.forEach { fieldsId ->
                 val tile = data.tilesById[fieldsId]
-                    ?: return Result.failure(ParserException("missing field '$fieldsId'"))
+                    ?: return null
                 if (tile.category != TileCategory.FIELD) {
-                    return Result.failure(ParserException("not field in sowingPlan"))
+                    return null
                 }
                 fieldsList.add(tile)
             }
@@ -306,7 +285,7 @@ class FarmParser(private var data: SimulationData) {
         } else {
             val location = plan.getInt(JsonKeys.LOCATION)
             val tile = data.tilesById[location]
-                ?: return Result.failure(ParserException("missing location"))
+                ?: return null
             val radius = plan.getInt(JsonKeys.RADIUS)
             (
                 tile.coordinates.getAdjacents(radius)
@@ -317,16 +296,14 @@ class FarmParser(private var data: SimulationData) {
         }
 
         if (fields.isEmpty()) {
-            return Result.failure(ParserException("no fields for sowingPlan"))
+            return null
         }
 
-        return Result.success(
-            SowingPlan(
-                plan.getInt(JsonKeys.ID),
-                plan.getInt(JsonKeys.TICK),
-                plant,
-                fields
-            )
+        return SowingPlan(
+            plan.getInt(JsonKeys.ID),
+            plan.getInt(JsonKeys.TICK),
+            plant,
+            fields
         )
     }
 
