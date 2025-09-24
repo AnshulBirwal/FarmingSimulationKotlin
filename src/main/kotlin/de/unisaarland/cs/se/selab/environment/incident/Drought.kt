@@ -21,10 +21,10 @@ class Drought(
     id: Int,
     tick: Int,
     location: Tile,
-    radius: Int,
+    val radius: Int,
     private val tilesByCoordinates: Map<Coordinates, Tile>,
     incidentType: IncidentType
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     /**
      * executes the drought incident.
@@ -37,7 +37,7 @@ class Drought(
     override fun execute() {
         val affectedTile = location().coordinates
 
-        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
+        val affectedNeighbors = affectedTile.getAdjacents(radius) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->
             tilesByCoordinates[coordinate]
@@ -90,7 +90,6 @@ class Drought(
         tile.soilMoisture = 0
         tile.plant?.currentHarvestEstimate = 0
         plantation.disabled = true
-        tile.plant = null
         return true
     }
 }

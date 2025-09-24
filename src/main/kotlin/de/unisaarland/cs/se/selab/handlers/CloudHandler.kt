@@ -35,7 +35,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         }
 
         fieldAndPlantation.forEach { cloud ->
-            Logger.logCloudPosition(cloud, cloud.location, cloud.waterAmount)
+            Logger.logCloudPosition(cloud, cloud.location, cloud.location.sunlight)
         }
     }
 
@@ -201,7 +201,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             waterAmount = newWater,
             duration = 0,
             maxDuration = finalNewMaxDuration,
-            moveCount = min(original.moveCount, other.moveCount)
+            moveCount = maxOf(original.moveCount, other.moveCount)
         )
     }
 }
