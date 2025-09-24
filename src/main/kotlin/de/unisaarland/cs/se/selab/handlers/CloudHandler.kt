@@ -25,9 +25,17 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             processCloud(cloud)
         }
         // After all the cloud Movements have been done !
-        cloudsById.values.sortedBy { it.location.id }.forEach { cloud ->
+        val cloudListAfterMove = cloudsById.values.sortedBy { it.location.id }
+        cloudListAfterMove.forEach { cloud ->
             reduceSunlight(cloud.location, Config.SUNLIGHT_AT_CLOUD_END)
-            Logger.logCloudPosition(cloud, cloud.location, cloud.location.sunlight)
+        }
+
+        val fieldAndPlantation = cloudListAfterMove.filter { cloud ->
+            cloud.location.category == TileCategory.FIELD || cloud.location.category == TileCategory.PLANTATION
+        }
+
+        fieldAndPlantation.forEach { cloud ->
+            Logger.logCloudPosition(cloud, cloud.location, cloud.waterAmount)
         }
     }
 
@@ -69,9 +77,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         }
 
         val targetTile: Tile = canMove(cloud) ?: return cloud
-        reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE) // Reduce sunlight on the last tile
-        Logger.logCloudMovementSunlight(currentTile, currentTile.sunlight)
-
         // Handle move outcome.
         val otherCloud = getAdjacentCloud(targetTile)
         var cloudAfterMove: Cloud?
@@ -102,6 +107,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 move(cloud, targetTile)
                 Logger.logCloudMovement(cloud, cloud.waterAmount, currentTile, targetTile)
                 cloudAfterMove = cloud
+                reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE) // Reduce sunlight on the source tile
             }
         }
 
@@ -137,7 +143,10 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             min(neededRain, cloud.waterAmount)
         }
         cloud.waterAmount -= rainAmount
-        tile.soilMoisture += rainAmount
+        if (tile.maxSoilMoisture != -1) {
+            tile.soilMoisture += rainAmount
+        }
+
         return rainAmount
     }
     private fun shouldDissipate(cloud: Cloud): Boolean {
@@ -160,6 +169,11 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     private fun reduceSunlight(tile: Tile, amount: Int) {
         tile.sunlight = (tile.sunlight - amount).coerceAtLeast(0)
+        if (tile.category == TileCategory.PLANTATION ||
+            tile.category == TileCategory.FIELD
+        ) {
+            Logger.logCloudMovementSunlight(tile, tile.sunlight)
+        }
     }
 
     private fun getAdjacentCloud(target: Tile): Cloud? {
