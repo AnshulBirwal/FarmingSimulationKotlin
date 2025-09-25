@@ -49,6 +49,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     fun tickActions(farm: Farm, allActions: MutableList<Task>, tick: Int) {
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
         val remMachines = tickActionsHigh(farm, highPriorityTasks, tick) // remaining machines that can be assigned
+        // to do: don't operate on same tiles again
         val lowPriorityTasks = allActions.filter { it.getPriority() > 3 }.toMutableList()
         tickActionsLow(farm, lowPriorityTasks, tick, remMachines)
     }
@@ -232,7 +233,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             remainingDur - machine.durationPerAction >= 0 &&
             machine.possiblePlants.contains(task.plantType) &&
             machine.possibleActions.contains(task.actionType) &&
-            !path.isEmpty()
+            !path
     }
 
     /**
@@ -413,7 +414,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val pathToHome = pathfinder.findPath(machine.currentLocation, homeShed) { tile ->
             canTraverse(tile, machine)
         }
-        if (pathToHome.isNotEmpty()) {
+        if (pathToHome) {
             return homeShed
         }
 
@@ -423,7 +424,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             .filter {
                 pathfinder.findPath(machine.currentLocation, it) { tile ->
                     canTraverse(tile, machine)
-                }.isNotEmpty()
+                }
             }
 
         return reachableOtherSheds.minByOrNull { it.id }
