@@ -1,6 +1,12 @@
 {
   "tiles": [
     {
+      "id": 3,
+      "coordinates": { "x": -5, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
       "id": 23,
       "coordinates": { "x": 9, "y": 5 },
       "category": "FOREST",
@@ -41,7 +47,7 @@
       "airflow": true,
       "direction": "270",
       "farm": 2,
-      "capacity": 200 ,
+      "capacity": 1000 ,
       "plant": "CHERRY"
     },
     {
@@ -51,7 +57,7 @@
       "airflow": true,
       "direction": "270",
       "farm": 2,
-      "capacity": 200 ,
+      "capacity": 1000 ,
       "plant": "CHERRY"
     },
     {
@@ -61,7 +67,7 @@
       "airflow": true,
       "direction": "225",
       "farm": 2,
-      "capacity": 200,
+      "capacity": 1000,
       "plant": "CHERRY"
     },
     {

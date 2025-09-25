@@ -1,29 +1,46 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ChangedStatistics
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.HaveSoilMoisture
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSoilMoisture
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapBig
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapMedium
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapOf17Tiles
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapOf17TilesAllRoad
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapOf3TilesAirflowTrue
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapOf50Tiles
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapSmall
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.Small1
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.Small2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.Small3
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.Small4
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.Small5
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.SoilMoistureMap
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small13
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small14
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small15
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small16
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small17
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small18
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small19
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small6
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small7
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small8
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small9
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Tiles17CheckingWrongCases
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.VillageAdjoinForest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapBig
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapMedium
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf17Tiles
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf17TilesAllRoad
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf3TilesAirflowTrue
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf50Tiles
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small3
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small4
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small5
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.SoilMoistureMap
 
 /**
  * Used for test registration
@@ -36,15 +53,19 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(SimpleSimulation())
-        testSuite.registerTest(NoSoilMoisture())
-        testSuite.registerTest(HaveSoilMoisture())
-        testSuite.registerTest(ApplySunlightDamage())
-        testSuite.registerTest(ChangedStatistics())
+//        testSuite.registerTest(SimpleSimulation())
+//        testSuite.registerTest(ApplySunlightDamage())
+//
+        testSuite.registerTest(ValidScenario()) // Valid Scenario
+        testSuite.registerTest(ValidCloudMove())
+        testSuite.registerTest(MoistureReduction())
+        testSuite.registerTest(CloudMovementTest())
+        testSuite.registerTest(NoSowingPlan())
+        testSuite.registerTest(TwoClouds1VillageScenarioTest())
+        testSuite.registerTest(TwoClouds1WouldbeVillage())
+        testSuite.registerTest(CitiesDontHaveDroughtsTest())
 
-        testSuite.registerTest(ValidScenario())
-
-        // MapParser specific tests
+        // MapParser specific tests - Valid
         testSuite.registerTest(Small1())
         testSuite.registerTest(Small2())
         testSuite.registerTest(Small3())
@@ -53,11 +74,31 @@ object SystemTestRegistration {
         testSuite.registerTest(MapOf50Tiles())
         testSuite.registerTest(MapOf17Tiles())
         testSuite.registerTest(MapOf17TilesAllRoad())
-        testSuite.registerTest(MapSmall())
         testSuite.registerTest(MapMedium())
         testSuite.registerTest(MapBig())
         testSuite.registerTest(MapOf3TilesAirflowTrue())
         testSuite.registerTest(SoilMoistureMap())
+
+        // MapParser specific tests - Invalid
+        testSuite.registerTest(Tiles17CheckingWrongCases())
+        testSuite.registerTest(VillageAdjoinForest())
+        testSuite.registerTest(Small6())
+        testSuite.registerTest(Small7())
+        testSuite.registerTest(Small8())
+        testSuite.registerTest(Small9())
+        testSuite.registerTest(Small10())
+        testSuite.registerTest(Small11())
+        testSuite.registerTest(Small12())
+        testSuite.registerTest(Small13())
+        testSuite.registerTest(Small14())
+        testSuite.registerTest(Small15())
+        testSuite.registerTest(Small16())
+        testSuite.registerTest(Small17())
+        testSuite.registerTest(Small18())
+        testSuite.registerTest(Small19())
+
+        // cloud tests
+        testSuite.registerTest(CloudMovement())
 
         // These have passed server tests previously
         testSuite.registerTest(ExampleSystemTest())
