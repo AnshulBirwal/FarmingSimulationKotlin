@@ -85,8 +85,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             otherCloud != null -> {
                 val newCloud = merge(cloud, otherCloud)
                 Logger.logCloudUnion(
-                    cloud,
                     otherCloud,
+                    cloud,
                     newCloud,
                     newCloud.waterAmount,
                     newCloud.maxDuration,
@@ -167,12 +167,12 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return nextTile
     }
 
-    private fun reduceSunlight(tile: Tile, amount: Int) {
+    private fun reduceSunlight(tile: Tile, amount: Int) { // fixed
         tile.sunlight = (tile.sunlight - amount).coerceAtLeast(0)
         if (tile.category == TileCategory.PLANTATION ||
             tile.category == TileCategory.FIELD
         ) {
-            Logger.logCloudMovementSunlight(tile, tile.sunlight)
+            if (amount != Config.SUNLIGHT_AT_CLOUD_END) Logger.logCloudMovementSunlight(tile, tile.sunlight)
         }
     }
 
