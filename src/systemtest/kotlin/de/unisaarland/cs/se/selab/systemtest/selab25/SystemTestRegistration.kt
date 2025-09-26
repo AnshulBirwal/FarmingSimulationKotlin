@@ -13,9 +13,16 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudSunlight
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidNewCloudMoves
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -61,7 +68,8 @@ object SystemTestRegistration {
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
         testSuite.registerTest(ValidCloudMove())
-        testSuite.registerTest(ValidCloudMove1())
+        testSuite.registerTest(ValidCloudSunlight())
+        testSuite.registerTest(ValidNewCloudMoves())
         testSuite.registerTest(MoistureReduction2())
         testSuite.registerTest(DissipateNowTest())
         testSuite.registerTest(MoistureReduction())
@@ -102,6 +110,16 @@ object SystemTestRegistration {
         testSuite.registerTest(Small17())
         testSuite.registerTest(Small18())
         testSuite.registerTest(Small19())
+
+        // FarmParser specific tests - Valid
+        testSuite.registerTest(FarmsMapBig())
+        testSuite.registerTest(FarmsMapMedium())
+        testSuite.registerTest(FarmsMapOf3TilesAirflowTrue())
+        testSuite.registerTest(FarmsMapOf17Tiles())
+
+        // FarmParser specific tests - Invalid
+        testSuite.registerTest(FarmsMapOf17TilesAllRoad())
+        testSuite.registerTest(FarmsMapOf50Tiles())
 
         // cloud tests
         testSuite.registerTest(CloudMovement())
