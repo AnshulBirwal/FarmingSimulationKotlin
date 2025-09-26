@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.core.Config.FALLOW_TIME
 import de.unisaarland.cs.se.selab.core.Config.ORDER_CUTTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_HARVESTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_IRRIGATING
@@ -23,11 +24,13 @@ import kotlin.math.pow
  * Handler to compute harvest estimate at end of every tick
  */
 class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
+    private val estimateAtTickStart: MutableMap<Int, Int> = mutableMapOf()
+
     /**
      * compute the harvest estimate and log them
      * To be implemented
      */
-    public fun printMissedActionsAndHarvestEstimate(tick: Int) {
+    fun printMissedActionsAndHarvestEstimate(tick: Int) {
         tilesById.values
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
@@ -35,18 +38,17 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             }
             .forEach { tile ->
                 val plant = tile.plant ?: return@forEach
-                val lastHarvestEstimate = plant.currentHarvestEstimate
 
                 calculateLateSowingDamage(plant, tile, tick)
                 calculateSunlightDamage(plant, tile)
-                calculateMoistureDamage(plant, tile)
+                calculateMoistureDamage(plant, tile, tick)
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
 
                 tile.missedActions.clear()
                 tile.incidentsApplied.clear()
 
-                if (lastHarvestEstimate != plant.currentHarvestEstimate) {
+                if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
                         plant.currentHarvestEstimate,
@@ -54,6 +56,15 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                     )
                 }
             }
+    }
+
+    /**
+     * record the harvest estimate at start of the tick on every tile(before any actions)
+     */
+    fun recordPreviousHarvest(tiles: List<Tile>) {
+        tiles.forEach { tile ->
+            estimateAtTickStart[tile.id] = tile.plant?.currentHarvestEstimate ?: 0
+        }
     }
 
     private fun calculateLateSowingDamage(plant: Plant, tile: Tile, tick: Int) {
@@ -78,7 +89,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         plant.currentHarvestEstimate = (plant.currentHarvestEstimate * damageRate).toInt()
     }
 
-    private fun calculateMoistureDamage(plant: Plant, tile: Tile) {
+    private fun calculateMoistureDamage(plant: Plant, tile: Tile, tick: Int) {
         val requiredMoisture = plant.type.requiredMoisture
         val moistureBelowRequired = maxOf(0, requiredMoisture - tile.soilMoisture)
 
@@ -87,6 +98,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             plant.currentHarvestEstimate = 0
             if (tile.category == TileCategory.FIELD) {
                 tile.plant = null
+                tile.fallowUntil = tick + FALLOW_TIME
             }
             return
         }
