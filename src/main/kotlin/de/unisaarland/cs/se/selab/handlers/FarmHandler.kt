@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -28,10 +29,11 @@ class FarmHandler(
             val sowingPlans = getSowingPlans(simulationTick, farm)
             val otherTasks = getActionsOfFarm(simulationTick, farm)
             val allTasks = mergeLists(sowingPlans, otherTasks)
-            val sowingPlansById = sowingPlans
-                .filter { it.actionType == ActionType.SOWING }
-                .sortedWith(compareBy({ it.sowingPlanId }))
-                .map { it.sowingPlanId }
+            val sowingPlansById = farm.sowingPlans.values
+                .flatMap { it }
+                .filter { it.tick <= simulationTick }
+                .map { it.id }
+
             Logger.logFarm(farm)
             Logger.logFarmSowingPlans(farm, sowingPlansById)
             machineHandler.tickActions(farm, allTasks, simulationTick)
@@ -149,7 +151,7 @@ class FarmHandler(
             ) // add Irrigating
         }
         if (field.lastSowed != -1) {
-            val tickSinceSowing = tick - field.lastSowed
+            val tickSinceSowing = (tick - field.lastSowed - 1) % Config.DEC_FN2 + 1
             if (tickSinceSowing in field.type.weedAfter) {
                 tasks.add(
                     Task(ActionType.WEEDING, field.type, tile)
