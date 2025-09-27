@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
@@ -24,6 +25,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.MutantsCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
@@ -78,7 +80,7 @@ object SystemTestRegistration {
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
         ValidCloudMove() to TestType.REF,
-        // CloudDuration() to TestType.REF,
+        CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
         // DissipateNowTest() to TestType.REF,
 
@@ -94,6 +96,7 @@ object SystemTestRegistration {
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
+        TwoCities() to TestType.REF,
 
         // cloud tests
         // CloudMovement() to TestType.REF,
@@ -147,20 +150,20 @@ object SystemTestRegistration {
         NegativeIdTest() to TestType.MUTANT,
         ValidMapFarmTest() to TestType.MUTANT,
         SimpleSimulation() to TestType.MUTANT,
-        BrokenMachineTest() to TestType.MUTANT,
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
         CitiesDontHaveDroughtsTest() to TestType.MUTANT,
-        CloudTillDissipation() to TestType.MUTANT,
-        CloudTillSunLight() to TestType.MUTANT,
         TwoClouds1VillageScenarioTest() to TestType.MUTANT,
-        ValidScenario() to TestType.MUTANT,
-        MoistureReduction2() to TestType.MUTANT,
-        MoistureReduction() to TestType.MUTANT,
-        CloudMovementTest() to TestType.MUTANT,
         TwoClouds1WouldbeVillage() to TestType.MUTANT,
 
         // Test for Mutant Simulation
-        ValidCloudMove() to TestType.MUTANT_SIM
+        ValidCloudMove() to TestType.MUTANT_SIM,
+        BrokenMachineTest() to TestType.MUTANT_SIM,
+        CloudTillDissipation() to TestType.MUTANT_SIM,
+        CloudTillSunLight() to TestType.MUTANT_SIM,
+        ValidScenario() to TestType.MUTANT_SIM,
+        MoistureReduction2() to TestType.MUTANT_SIM,
+        MoistureReduction() to TestType.MUTANT_SIM,
+        CloudMovementTest() to TestType.MUTANT_SIM,
     )
 
     /**
