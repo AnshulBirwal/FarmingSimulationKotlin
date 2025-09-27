@@ -4,20 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillSunLight
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
@@ -73,94 +60,84 @@ object SystemTestRegistration {
      *
      * Reminder:
      * - REF only registers for reference test
-     * - MUTANT registeres for both reference and mutant tests
+     * - MUTANT_AND_REF registeres for both reference and mutant tests
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        SimpleSimulation() to TestType.REF,
-        ValidScenario() to TestType.REF,
-        ValidCloudMove() to TestType.REF,
+        // ValidScenario() to TestType.REF,
+        // ValidCloudMove() to TestType.REF,
         CloudDuration() to TestType.REF,
-        MoistureReduction2() to TestType.REF,
-        // DissipateNowTest() to TestType.REF,
+        DissipateNowTest() to TestType.REF,
 
-        MoistureReduction() to TestType.REF,
-        CloudMovementTest() to TestType.REF,
-        TwoClouds1VillageScenarioTest() to TestType.REF,
-        TwoClouds1WouldbeVillage() to TestType.REF,
-        CitiesDontHaveDroughtsTest() to TestType.REF,
-        CloudTillSunLight() to TestType.REF,
-        CloudTillDissipation() to TestType.REF,
-        MutantsCheck() to TestType.REF,
-        BadCompany() to TestType.REF,
+        PlantationDue() to TestType.REF,
+        MachineReturnToDIFFShed() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
-        TwoCities() to TestType.REF,
+        TwoCities() to TestType.MUTANT_AND_REF,
 
         // cloud tests
         // CloudMovement() to TestType.REF,
 
         // MapParser specific tests - Valid
-        Small1() to TestType.MUTANT,
-        Small2() to TestType.MUTANT,
-        Small3() to TestType.MUTANT,
-        Small4() to TestType.MUTANT,
-        Small5() to TestType.MUTANT,
-        MapOf50Tiles() to TestType.MUTANT,
-        MapOf17Tiles() to TestType.MUTANT,
-        MapOf17TilesAllRoad() to TestType.MUTANT,
-        MapMedium() to TestType.MUTANT,
-        MapBig() to TestType.MUTANT,
-        MapOf3TilesAirflowTrue() to TestType.MUTANT,
-        SoilMoistureMap() to TestType.MUTANT,
-        BadCompany() to TestType.MUTANT,
+        Small1() to TestType.MUTANT_AND_REF,
+        Small2() to TestType.MUTANT_AND_REF,
+        Small3() to TestType.MUTANT_AND_REF,
+        Small4() to TestType.MUTANT_AND_REF,
+        Small5() to TestType.MUTANT_AND_REF,
+        MapOf50Tiles() to TestType.MUTANT_AND_REF,
+        MapOf17Tiles() to TestType.MUTANT_AND_REF,
+        MapOf17TilesAllRoad() to TestType.MUTANT_AND_REF,
+        MapMedium() to TestType.MUTANT_AND_REF,
+        MapBig() to TestType.MUTANT_AND_REF,
+        MapOf3TilesAirflowTrue() to TestType.MUTANT_AND_REF,
+        SoilMoistureMap() to TestType.MUTANT_AND_REF,
+        BadCompany() to TestType.MUTANT_AND_REF,
 
         // MapParser specific tests - Invalid
-        Tiles17CheckingWrongCases() to TestType.MUTANT,
-        VillageAdjoinForest() to TestType.MUTANT,
-        Small6() to TestType.MUTANT,
-        Small7() to TestType.MUTANT,
-        Small8() to TestType.MUTANT,
-        Small9() to TestType.MUTANT,
-        Small10() to TestType.MUTANT,
-        Small11() to TestType.MUTANT,
-        Small12() to TestType.MUTANT,
-        Small13() to TestType.MUTANT,
-        Small14() to TestType.MUTANT,
-        Small15() to TestType.MUTANT,
-        Small16() to TestType.MUTANT,
-        Small17() to TestType.MUTANT,
-        Small18() to TestType.MUTANT,
-        Small19() to TestType.MUTANT,
+        Tiles17CheckingWrongCases() to TestType.MUTANT_AND_REF,
+        VillageAdjoinForest() to TestType.MUTANT_AND_REF,
+        Small6() to TestType.MUTANT_AND_REF,
+        Small7() to TestType.MUTANT_AND_REF,
+        Small8() to TestType.MUTANT_AND_REF,
+        Small9() to TestType.MUTANT_AND_REF,
+        Small10() to TestType.MUTANT_AND_REF,
+        Small11() to TestType.MUTANT_AND_REF,
+        Small12() to TestType.MUTANT_AND_REF,
+        Small13() to TestType.MUTANT_AND_REF,
+        Small14() to TestType.MUTANT_AND_REF,
+        Small15() to TestType.MUTANT_AND_REF,
+        Small16() to TestType.MUTANT_AND_REF,
+        Small17() to TestType.MUTANT_AND_REF,
+        Small18() to TestType.MUTANT_AND_REF,
+        Small19() to TestType.MUTANT_AND_REF,
 
         // FarmParser specific tests - Valid
-        FarmsMapBig() to TestType.MUTANT,
-        FarmsMapMedium() to TestType.MUTANT,
-        FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT,
-        FarmsMapOf17Tiles() to TestType.MUTANT,
-        MutantsCheck() to TestType.MUTANT,
+        FarmsMapBig() to TestType.MUTANT_AND_REF,
+        FarmsMapMedium() to TestType.MUTANT_AND_REF,
+        FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT_AND_REF,
+        FarmsMapOf17Tiles() to TestType.MUTANT_AND_REF,
+        MutantsCheck() to TestType.MUTANT_AND_REF,
 
         // FarmParser specific tests - Invalid
-        FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
-        FarmsMapOf50Tiles() to TestType.MUTANT,
+        FarmsMapOf17TilesAllRoad() to TestType.MUTANT_AND_REF,
+        FarmsMapOf50Tiles() to TestType.MUTANT_AND_REF,
 
         // These have passed server tests previously
-        SameTileIdTest() to TestType.MUTANT,
-        NegativeIdTest() to TestType.MUTANT,
-        ValidMapFarmTest() to TestType.MUTANT,
-        SimpleSimulation() to TestType.MUTANT,
-        FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
-        CitiesDontHaveDroughtsTest() to TestType.MUTANT,
-        TwoClouds1VillageScenarioTest() to TestType.MUTANT,
-        TwoClouds1WouldbeVillage() to TestType.MUTANT,
+        SameTileIdTest() to TestType.MUTANT_AND_REF,
+        NegativeIdTest() to TestType.MUTANT_AND_REF,
+        ValidMapFarmTest() to TestType.MUTANT_AND_REF,
+        SimpleSimulation() to TestType.MUTANT_AND_REF,
+        FarmsMapOf17TilesAllRoad() to TestType.MUTANT_AND_REF,
+        CitiesDontHaveDroughtsTest() to TestType.MUTANT_AND_REF,
+        TwoClouds1VillageScenarioTest() to TestType.MUTANT_AND_REF,
+        TwoClouds1WouldbeVillage() to TestType.MUTANT_AND_REF,
 
         // Test for Mutant Simulation
+        ValidScenario() to TestType.MUTANT_SIM,
         ValidCloudMove() to TestType.MUTANT_SIM,
-        BrokenMachineTest() to TestType.MUTANT_SIM,
         CloudTillDissipation() to TestType.MUTANT_SIM,
         CloudTillSunLight() to TestType.MUTANT_SIM,
-        ValidScenario() to TestType.MUTANT_SIM,
         MoistureReduction2() to TestType.MUTANT_SIM,
         MoistureReduction() to TestType.MUTANT_SIM,
         CloudMovementTest() to TestType.MUTANT_SIM,
@@ -183,7 +160,7 @@ object SystemTestRegistration {
      * Everything after 'Simulation start' works correctly
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
-        testSuite.registerTests(TestType.MUTANT)
+        testSuite.registerTests(TestType.MUTANT_AND_REF)
     }
 
     /**
@@ -208,7 +185,7 @@ object SystemTestRegistration {
      */
     enum class TestType {
         REF,
-        MUTANT,
+        MUTANT_AND_REF,
         MUTANT_SIM
     }
 
@@ -222,8 +199,8 @@ object SystemTestRegistration {
         }
         if (type == TestType.MUTANT_SIM) {
             supposedToRun.filter { it.value == TestType.MUTANT_SIM }.forEach { this.registerTest(it.key) }
-        } else if (type == TestType.MUTANT) {
-            supposedToRun.filter { it.value == TestType.MUTANT_SIM || it.value == TestType.MUTANT }
+        } else if (type == TestType.MUTANT_AND_REF) {
+            supposedToRun.filter { it.value == TestType.MUTANT_SIM || it.value == TestType.MUTANT_AND_REF }
                 .forEach { this.registerTest(it.key) }
         } else {
             supposedToRun.forEach { this.registerTest(it.key) }
