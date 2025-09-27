@@ -192,9 +192,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     /** Removes cloud from map. */
     private fun dissipate(cloud: Cloud) {
-        if (cloud.location.category == TileCategory.VILLAGE) {
-            Logger.logDissipation(cloud, cloud.location)
-        }
         cloudsById.remove(cloud.id)
     }
 
@@ -237,20 +234,19 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     private fun merge(original: Cloud, other: Cloud): Cloud {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount
-        val remainingDur1 = if (original.maxDuration == -1) Int.MAX_VALUE else original.maxDuration - original.duration
-        val remainingDur2 = if (other.maxDuration == -1) Int.MAX_VALUE else other.maxDuration - other.duration
-
-        // The new cloud's max duration is the minimum of the remaining lifespans.
-        // Its own duration (age) starts at 0.
-        val newMaxDurationFromNow = min(remainingDur1, remainingDur2)
-        val finalNewMaxDuration = if (newMaxDurationFromNow == Int.MAX_VALUE) -1 else newMaxDurationFromNow
+        val newDuration = when {
+            original.maxDuration == -1 && other.maxDuration == -1 -> -1
+            original.maxDuration == -1 -> other.maxDuration
+            other.maxDuration == -1 -> original.maxDuration
+            else -> min(original.maxDuration, other.maxDuration)
+        }
 
         return Cloud(
             id = newId,
             location = other.location, // or original.location, they’re the same target
             waterAmount = newWater,
             duration = 0,
-            maxDuration = finalNewMaxDuration,
+            maxDuration = newDuration,
             moveCount = max(original.moveCount, other.moveCount)
         )
     }

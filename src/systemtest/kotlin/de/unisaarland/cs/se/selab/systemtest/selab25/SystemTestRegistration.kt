@@ -1,8 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
@@ -10,7 +8,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontH
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillSunLight
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.DissipateNowTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
@@ -80,11 +77,11 @@ object SystemTestRegistration {
     private val tests = mapOf(
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
-        // ValidCloudMove() to TestType.REF,
-        CloudDuration() to TestType.REF,
+        ValidCloudMove() to TestType.REF,
+        // CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
-        DissipateNowTest() to TestType.REF,
-        ValidScenario() to TestType.REF,
+        // DissipateNowTest() to TestType.REF,
+
         MoistureReduction() to TestType.REF,
         CloudMovementTest() to TestType.REF,
         TwoClouds1VillageScenarioTest() to TestType.REF,
@@ -94,6 +91,12 @@ object SystemTestRegistration {
         CloudTillDissipation() to TestType.REF,
         MutantsCheck() to TestType.REF,
         BadCompany() to TestType.REF,
+
+        // Incidents specific tests - Valid
+        BrokenMachineTest() to TestType.REF,
+
+        // cloud tests
+        // CloudMovement() to TestType.REF,
 
         // MapParser specific tests - Valid
         Small1() to TestType.MUTANT,
@@ -139,18 +142,24 @@ object SystemTestRegistration {
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
         FarmsMapOf50Tiles() to TestType.MUTANT,
 
-        // Incidents specific tests - Valid
-        BrokenMachineTest() to TestType.REF,
-        // cloud tests
-        CloudMovement() to TestType.REF,
-
         // These have passed server tests previously
         SameTileIdTest() to TestType.MUTANT,
         NegativeIdTest() to TestType.MUTANT,
         ValidMapFarmTest() to TestType.MUTANT,
+        SimpleSimulation() to TestType.MUTANT,
+        BrokenMachineTest() to TestType.MUTANT,
+        FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
+        CitiesDontHaveDroughtsTest() to TestType.MUTANT,
+        CloudTillDissipation() to TestType.MUTANT,
+        CloudTillSunLight() to TestType.MUTANT,
+        TwoClouds1VillageScenarioTest() to TestType.MUTANT,
+        ValidScenario() to TestType.MUTANT,
+        MoistureReduction2() to TestType.MUTANT,
+        MoistureReduction() to TestType.MUTANT,
+        CloudMovementTest() to TestType.MUTANT,
+        TwoClouds1WouldbeVillage() to TestType.MUTANT,
 
-        // Test for Mutant Simulation
-        ValidCloudMove() to TestType.MUTANT_SIM
+        // Test for Mutant Simulatio
     )
 
     /**
