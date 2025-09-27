@@ -1,7 +1,10 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
+import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
+import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
+import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
@@ -68,12 +71,15 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        MachineActions1() to TestType.REF,
+        MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
-        InvalidOneFarmstedinFarm() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
+        MachineReturnToDIFFShed2() to TestType.REF,
+        MachineReturnToDIFFShed3() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
@@ -121,6 +127,7 @@ object SystemTestRegistration {
         FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT_AND_REF,
         FarmsMapOf17Tiles() to TestType.MUTANT_AND_REF,
         MutantsCheck() to TestType.MUTANT_AND_REF,
+        InvalidOneFarmstedinFarm() to TestType.MUTANT_AND_REF,
 
         // FarmParser specific tests - Invalid
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT_AND_REF,
@@ -214,15 +221,17 @@ object SystemTestRegistration {
         if (expected.isEmpty()) return
         var line: String?
         do {
-            line = getNextLine() ?: error("Expected '${expected[0]}' but reached end of input.")
+            line = getNextLine()
+                ?: throw SystemTestAssertionError("Expected '${expected[0]}' but reached end of input.")
         } while (line != expected[0])
 
         assertCurrentLine(expected[0])
 
         for (i in 1 until expected.size) {
-            val nextLine = getNextLine() ?: error("Expected '${expected[i]}' but reached end of input.")
-            require(nextLine == expected[i]) {
-                "Expected '${expected[i]}' but got '$nextLine'"
+            val nextLine = getNextLine()
+                ?: throw SystemTestAssertionError("Expected '${expected[i]}' but reached end of input.")
+            if (nextLine != expected[i]) {
+                throw SystemTestAssertionError("Expected '${expected[i]}' but got '$nextLine'")
             }
             assertCurrentLine(expected[i])
         }
