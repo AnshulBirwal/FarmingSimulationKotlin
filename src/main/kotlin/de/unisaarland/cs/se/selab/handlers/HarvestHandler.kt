@@ -20,7 +20,6 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
-import kotlin.math.min
 import kotlin.math.pow
 
 /**
@@ -34,7 +33,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      * To be implemented
      */
     fun printMissedActionsAndHarvestEstimate(tick: Int) {
-        if (tick != 0) recordPreviousHarvest(tilesById.values.toList())
+        recordPreviousHarvest(tilesById.values.toList())
         tilesById.values
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
@@ -49,22 +48,20 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
 
+                tile.missedActions.clear()
+                tile.incidentsApplied.clear()
+
                 val isPlantationDisabledByDrought = plant is PlantationPlant && plant.disabled
                 val shouldLogPlantations = tile.category == TileCategory.PLANTATION && !isPlantationDisabledByDrought &&
                     tick == NOV_FN1
 
-                if (tile.missedActions.contains(ActionType.HARVESTING) &&
-                    (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations)
-                ) {
+                if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
                         plant.currentHarvestEstimate,
                         plant
                     )
                 }
-
-                tile.missedActions.clear()
-                tile.incidentsApplied.clear()
             }
     }
 
@@ -72,16 +69,9 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      * Applies harvesting damage to plantations where the period had passed
      */
     fun applySimStartPlantationPenalities() {
-        val yearTick = Simulation.getYearTick()
         tilesById.values
             .filter { tile -> tile.category == TileCategory.PLANTATION && tile.plant != null }
-            .forEach { tile ->
-                tile.plant?.let { plant ->
-                    estimateAtTickStart[tile.id] = plant.currentHarvestEstimate
-                    val maxHarvestTick = plant.type.periods.harvest.max()
-                    if (yearTick >= maxHarvestTick) applyLateHarvestDamage(plant, min(3, yearTick - maxHarvestTick - 1))
-                }
-            }
+            .forEach { tile -> tile.plant?.let { plant -> applyLateHarvestDamage(plant) } }
     }
 
     /**
@@ -148,7 +138,6 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         } else {
             return
         }
-
         if (tile.category == TileCategory.FIELD) {
             if (ActionType.WEEDING in missedActions) {
                 plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
@@ -204,33 +193,35 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         }
     }
 
-    private fun applyLateHarvestDamage(plant: Plant, diffInTime: Int = 0) {
+    private fun applyLateHarvestDamage(plant: Plant) {
+        val tick = Simulation.getYearTick()
+        val maxHarvestTick = plant.type.periods.harvest.max() // max number tick in preferred period
         when (plant.type) {
             PlantType.POTATO, PlantType.PUMPKIN, PlantType.WHEAT, PlantType.OAT -> {
-                applyHarvestDamageOnField(plant, diffInTime)
+                applyHarvestDamageOnField(plant, tick, maxHarvestTick)
             }
 
             else -> {
-                applyLateHarvestDamageOnPlantation(plant, diffInTime)
+                applyLateHarvestDamageOnPlantation(plant, tick, maxHarvestTick)
             }
         }
     }
 
-    private fun applyHarvestDamageOnField(plant: Plant, diffInTime: Int = 0) {
+    private fun applyHarvestDamageOnField(plant: Plant, tick: Int, maxHarvestTick: Int) {
         when (plant.type) {
             PlantType.POTATO, PlantType.PUMPKIN -> {
-                if (diffInTime >= 0) {
-                    plant.currentHarvestEstimate = 0
+                if (tick >= maxHarvestTick) {
+                    plant.currentHarvestEstimate == 0
                 }
             }
 
             PlantType.WHEAT, PlantType.OAT -> {
-                if (diffInTime == 0 || diffInTime == 1) {
+                if (tick == maxHarvestTick || tick == maxHarvestTick + 1) {
                     plant.currentHarvestEstimate =
-                        (plant.currentHarvestEstimate * Config.HARVEST_WHEAT_OAT_DAMAGE.pow(diffInTime + 1)).toInt()
+                        (plant.currentHarvestEstimate * Config.HARVEST_WHEAT_OAT_DAMAGE).toInt()
                 }
 
-                if (diffInTime >= 2) {
+                if (tick >= maxHarvestTick + 2) {
                     plant.currentHarvestEstimate = 0
                 }
             }
@@ -241,43 +232,40 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         }
     }
 
-    private fun applyLateHarvestDamageOnPlantation(
-        plant: Plant,
-        diffInTime: Int = 0
-    ) {
+    private fun applyLateHarvestDamageOnPlantation(plant: Plant, tick: Int, maxHarvestTick: Int) {
         when (plant.type) {
             PlantType.APPLE -> {
-                if (diffInTime == 0) {
+                if (tick == maxHarvestTick) {
                     plant.currentHarvestEstimate =
                         (plant.currentHarvestEstimate * Config.HARVEST_APPLE_DAMAGE).toInt()
                 }
-                if (diffInTime >= 1) {
+                if (tick >= maxHarvestTick + 1) {
                     plant.currentHarvestEstimate = 0
                 }
             }
 
             PlantType.ALMOND -> {
-                if (diffInTime == 0) {
+                if (tick == maxHarvestTick) {
                     plant.currentHarvestEstimate =
                         (plant.currentHarvestEstimate * Config.HARVEST_ALMOND_DAMAGE).toInt()
                 }
-                if (diffInTime >= 1) {
+                if (tick >= maxHarvestTick + 1) {
                     plant.currentHarvestEstimate = 0
                 }
             }
 
             PlantType.CHERRY -> {
-                if (diffInTime == 0) {
+                if (tick == maxHarvestTick) {
                     plant.currentHarvestEstimate =
                         (plant.currentHarvestEstimate * Config.HARVEST_CHERRY_DAMAGE).toInt()
                 }
-                if (diffInTime >= 1) {
+                if (tick >= maxHarvestTick + 1) {
                     plant.currentHarvestEstimate = 0
                 }
             }
 
             PlantType.GRAPE -> {
-                applyHarvestDamageForGrape(plant, diffInTime)
+                applyHarvestDamageForGrape(plant, tick, maxHarvestTick)
             }
 
             else -> {
@@ -286,13 +274,13 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         }
     }
 
-    private fun applyHarvestDamageForGrape(plant: Plant, diffInTime: Int = 0) {
+    private fun applyHarvestDamageForGrape(plant: Plant, tick: Int, maxHarvestTick: Int) {
         if (plant.type == PlantType.GRAPE) {
-            if (diffInTime in 0..2) {
+            if (tick in maxHarvestTick until maxHarvestTick + 3) {
                 plant.currentHarvestEstimate =
-                    (plant.currentHarvestEstimate * Config.HARVEST_GRAPE_DAMAGE.pow(diffInTime + 1)).toInt()
+                    (plant.currentHarvestEstimate * Config.HARVEST_GRAPE_DAMAGE).toInt()
             }
-            if (diffInTime >= 3) {
+            if (tick >= maxHarvestTick + 3) {
                 plant.currentHarvestEstimate = 0
             }
         }
