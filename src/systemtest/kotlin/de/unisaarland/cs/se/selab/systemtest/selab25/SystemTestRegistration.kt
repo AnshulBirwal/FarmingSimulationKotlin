@@ -2,13 +2,13 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissipateParser
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingAllParsers
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser3
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion1
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion2
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion3
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion4
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion5
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.FarmActionsTest
@@ -25,7 +25,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -84,18 +87,20 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        BeeHappyTest() to TestType.REF,
+        CloudCreationTest() to TestType.REF,
+        CloudCreationTest1() to TestType.REF,
         FarmSmallMap() to TestType.REF,
         FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
         MedowInvalid() to TestType.MUTANT_AND_REF,
-
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
-        CloudMovementVersion1() to TestType.REF,
-        CloudMovementVersion2() to TestType.REF,
-        CloudMovementVersion3() to TestType.REF,
-        CloudMovementVersion4() to TestType.REF,
-        CloudMovementVersion5() to TestType.REF,
+        CheckingParser2() to TestType.REF,
+        CheckDissipateParser() to TestType.REF, // check parser
+        CheckingAllParsers() to TestType.REF,
+        CheckingParser1() to TestType.REF,
+        CheckingParser3() to TestType.REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,

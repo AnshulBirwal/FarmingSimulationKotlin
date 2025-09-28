@@ -6,8 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * Example system test
  */
-class CloudMovementVersion1 : ExampleSystemTestExtension() {
-    override val name = "CloudMovementVersion1"
+class CheckingParser1 : ExampleSystemTestExtension() {
+    override val name = "CheckMapParser"
     override val description = "2 clouds, no incidents, medium map"
 
     // Paths are relative from the `src/systemtest/resources` directory.
@@ -33,8 +33,6 @@ class CloudMovementVersion1 : ExampleSystemTestExtension() {
         // Check if the files are valid only
 
         assertNextLine("[INFO] Initialization Info: map_medium.json successfully parsed and validated.")
-        assertNextLine("[INFO] Initialization Info: farm_one.json successfully parsed and validated.")
-        assertNextLine("[INFO] Initialization Info: scenario_medium_withClouds.json successfully parsed and validated.")
         skipLines()
     }
 }

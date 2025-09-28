@@ -78,15 +78,17 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         var currentCloud: Cloud? = cloud
         while (currentCloud != null && currentCloud.moveCount < Config.MAX_MOVES_CLOUD) { // Should be 10
-            val possibleNewCloud = handleCloudStep(currentCloud) // cloud dissipated or got stuck, so its turn is over.
-            if (possibleNewCloud != currentCloud) {
-                return possibleNewCloud?.id
+            val possibleNewCloud =
+                handleCloudStep(currentCloud) ?: // cloud dissipated or got stuck, so its turn is over.
+                    return null
+            if (possibleNewCloud != currentCloud) { // Handle Merge Case
+                return possibleNewCloud.id
             }
             currentCloud = possibleNewCloud
         }
         cloud.duration++
         // Check if there is still duration left for the cloud
-        if (cloud.duration == cloud.maxDuration) {
+        if (cloud.maxDuration != -1 && cloud.duration >= cloud.maxDuration) {
             dissipate(cloud)
             Logger.logDissipation(cloud, cloud.location)
         }
@@ -187,17 +189,19 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     /** True if cloud should dissipate (empty, expired, or on village). */
     private fun rain(cloud: Cloud, tile: Tile): Int {
-        val rainAmount = if (tile.maxSoilMoisture == -1) {
-            cloud.waterAmount
-        } else {
-            val neededRain = tile.maxSoilMoisture - tile.soilMoisture
-            min(neededRain, cloud.waterAmount)
+        val rainAmount: Int
+
+        when (tile.category) {
+            TileCategory.FIELD, TileCategory.PLANTATION -> { // changed condition to directly check with category
+                val neededRain = tile.maxSoilMoisture - tile.soilMoisture
+                rainAmount = min(neededRain, cloud.waterAmount)
+                tile.soilMoisture += rainAmount
+            }
+            else -> {
+                rainAmount = cloud.waterAmount
+            }
         }
         cloud.waterAmount -= rainAmount
-        if (tile.maxSoilMoisture != -1) {
-            tile.soilMoisture += rainAmount
-        }
-
         return rainAmount
     }
 
