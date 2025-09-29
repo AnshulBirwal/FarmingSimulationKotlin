@@ -30,12 +30,16 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreationsFalse
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -93,19 +97,26 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        MultipleCloudCreations() to TestType.MUTANT_AND_REF,
+        MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
+        SowingSpecialistTest() to TestType.REF,
+        SwissArmyKnifeTest() to TestType.REF,
+        ActionPlantMismatchTest() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        BeeHappyTest() to TestType.REF,
-        BeeHappyTest2() to TestType.REF,
-        DroughtAndBeeHappyTest() to TestType.REF,
+        BeeHappyinMeadow() to TestType.REF,
+        DroughtAndBeeHappyLONGTest() to TestType.REF,
+        BeeHappyTest() to TestType.MUTANT_AND_REF,
+        BeeHappyTest2() to TestType.MUTANT_AND_REF,
+        DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
-        AlternateShedTest() to TestType.REF,
-
+        // AlternateShedTest() to TestType.REF,
+        AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,
         CloudCreationTest1() to TestType.MUTANT_AND_REF,
 //        FarmSmallMap() to TestType.REF,
@@ -198,7 +209,8 @@ object SystemTestRegistration {
         // Test for Mutant Simulation
         SimpleSimulation() to TestType.MUTANT_SIM,
         ValidScenario() to TestType.MUTANT_SIM,
-        ValidCloudMove() to TestType.MUTANT_SIM,
+        // ValidCloudMove() to TestType.MUTANT_SIM,
+        ValidCloudMove() to TestType.MUTANT_AND_REF,
         CloudTillDissipation() to TestType.MUTANT_SIM,
         CloudTillSunLight() to TestType.MUTANT_SIM,
         MoistureReduction2() to TestType.MUTANT_SIM,
@@ -213,7 +225,7 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_SIM,
         Apple5() to TestType.MUTANT_SIM,
         FarmComplexAction() to TestType.MUTANT_SIM,
-        LateSowingPlanPenalty() to TestType.MUTANT_SIM,
+        LateSowingPlanPenalty() to TestType.MUTANT_AND_REF,
         // StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
     )
 
