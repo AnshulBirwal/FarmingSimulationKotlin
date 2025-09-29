@@ -30,6 +30,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -86,15 +88,13 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        Apple0() to TestType.REF,
-        Apple1() to TestType.REF,
         Apple2() to TestType.REF,
-        Apple3() to TestType.REF,
-        Apple4() to TestType.REF,
-        Apple5() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
+        DroughtTest() to TestType.REF,
+        DroughtWIthHarvestLoggingTest() to TestType.REF,
+
 //        CloudCreationTest() to TestType.REF,
         CloudCreationTest1() to TestType.REF,
 //        FarmSmallMap() to TestType.REF,
@@ -112,9 +112,9 @@ object SystemTestRegistration {
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
         // PumpkinLifeCycleTest() to TestType.REF,
-        FarmComplexAction() to TestType.REF,
+        // FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
-        LateSowingPlanPenalty() to TestType.REF,
+        // LateSowingPlanPenalty() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
@@ -194,6 +194,13 @@ object SystemTestRegistration {
         CloudMovementTest() to TestType.MUTANT_SIM,
         FarmActionsTest() to TestType.MUTANT_SIM,
         PumpkinLifeCycleTest() to TestType.MUTANT_SIM,
+        Apple0() to TestType.MUTANT_SIM,
+        Apple1() to TestType.MUTANT_SIM,
+        Apple3() to TestType.MUTANT_SIM,
+        Apple4() to TestType.MUTANT_SIM,
+        Apple5() to TestType.MUTANT_SIM,
+        FarmComplexAction() to TestType.MUTANT_SIM,
+        LateSowingPlanPenalty() to TestType.MUTANT_SIM
     )
 
     /**
