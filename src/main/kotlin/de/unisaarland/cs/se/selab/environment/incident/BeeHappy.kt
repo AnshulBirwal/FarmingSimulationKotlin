@@ -73,8 +73,7 @@ class BeeHappy(
         if (tile.category != TileCategory.FIELD && tile.category != TileCategory.PLANTATION) return false
 
         // it must require insect pollination
-        val plantationplant = plant as? PlantationPlant
-        if (plant.type.selfPollination || plantationplant?.disabled ?: true) {
+        if (plant.type.selfPollination || (plant as? PlantationPlant)?.disabled ?: false) {
             return false
         } // if self_pollination is true then no need for BEE_HAPPY
 
