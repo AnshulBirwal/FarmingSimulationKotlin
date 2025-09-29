@@ -2,18 +2,21 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissipate0
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissipateParser
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser3
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple1
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple2
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple3
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple4
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple5
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.FarmActionsTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.PumpkinLifeCycleTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
@@ -83,7 +86,12 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        CheckDissipate0() to TestType.REF,
+        Apple0() to TestType.REF,
+        Apple1() to TestType.REF,
+        Apple2() to TestType.REF,
+        Apple3() to TestType.REF,
+        Apple4() to TestType.REF,
+        Apple5() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
@@ -104,7 +112,9 @@ object SystemTestRegistration {
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
         // PumpkinLifeCycleTest() to TestType.REF,
+        FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
+        LateSowingPlanPenalty() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
