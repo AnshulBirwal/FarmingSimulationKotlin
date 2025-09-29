@@ -23,7 +23,7 @@ class FarmParser(private var data: SimulationData) {
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val machineNames: MutableSet<String> = mutableSetOf()
-    private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
+//    private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
 
     /**
      * Parses the main JSON string for farm data.
@@ -43,7 +43,7 @@ class FarmParser(private var data: SimulationData) {
         if (!parseFarms(farmsArray)) return false
 
         data.machinesById.putAll(machinesById)
-        data.sowingPlansById.putAll(sowingPlansById)
+//        data.sowingPlansById.putAll(sowingPlansById)
         return true
     }
 
@@ -61,17 +61,20 @@ class FarmParser(private var data: SimulationData) {
                 data.farmsById[farm.id] = farm // otherwise commit the farm
             }
         }
+        if (!validateTileHasNonExistingFarm()) {
+            return false
+        }
         return true
     }
 
-//    private fun validateTileHasNonExistingFarm(): Boolean {
-//        data.tilesById.forEach {
-//            if (it.value.farmId < 0 && !data.farmsById.containsKey(it.value.farmId)) {
-//                return false
-//            }
-//        }
-//        return true
-//    }
+    private fun validateTileHasNonExistingFarm(): Boolean {
+        data.tilesById.filter { it.value.farmId >= 0 }.forEach {
+            if (!data.farmsById.containsKey(it.value.farmId)) {
+                return false
+            }
+        }
+        return true
+    }
 
     private fun validateAndCreateFarm(farm: JSONObject): Farm? {
         val errors = mutableListOf<String>()
@@ -95,7 +98,7 @@ class FarmParser(private var data: SimulationData) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        if (checkAllTilesExistance(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
+        if (checkAllTilesExistence(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
             errors.add("Should be empty")
         }
 
@@ -131,7 +134,7 @@ class FarmParser(private var data: SimulationData) {
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
-    private fun checkAllTilesExistance(
+    private fun checkAllTilesExistence(
         fieldIds: List<Int>,
         farmsteadIds: List<Int>,
         plantationIds: List<Int>,
@@ -201,12 +204,6 @@ class FarmParser(private var data: SimulationData) {
             for (neighbor in farmstead.neighbors) {
                 val neighborCategory = neighbor.value.category
                 val neighborFarmId = neighbor.value.farmId
-
-                if (neighborCategory == TileCategory.FARMSTEAD ||
-                    neighborCategory == TileCategory.MEADOW
-                ) {
-                    return false
-                }
                 val isFieldOrPlantationTile = neighborCategory == TileCategory.FIELD ||
                     neighborCategory == TileCategory.PLANTATION
                 val isOwnedByAnotherFarm = neighborFarmId != farm.id
@@ -296,13 +293,17 @@ class FarmParser(private var data: SimulationData) {
 
     private fun parseSowingPlans(plans: JSONArray, farmId: Int): MutableMap<Int, MutableList<SowingPlan>>? {
         val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
+        val planIdOfFarm = mutableListOf<Int>()
         plans.forEach { plan ->
             if (plan is JSONObject) {
                 val newPlan = validateAndCreateSowingPlan(plan, farmId) ?: return null
-                if (newPlan.id in sowingPlansById.keys) {
+//                if (newPlan.id in sowingPlansById.keys) {
+//                    return null
+//                }
+//                sowingPlansById[newPlan.id] = newPlan
+                if (newPlan.id in planIdOfFarm) {
                     return null
                 }
-                sowingPlansById[newPlan.id] = newPlan
                 plansOfTheFarm.getOrPut(newPlan.tick) { mutableListOf() }.add(newPlan)
             } else {
                 return null
@@ -345,6 +346,7 @@ class FarmParser(private var data: SimulationData) {
                 tile.coordinates.getAdjacents(radius)
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
+//                .filter { it.category == TileCategory.FIELD }
                 .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
                 .toMutableList()
         }
