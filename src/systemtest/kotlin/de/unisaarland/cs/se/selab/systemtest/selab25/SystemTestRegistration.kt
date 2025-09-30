@@ -115,17 +115,14 @@ object SystemTestRegistration {
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
-        Wheat0() to TestType.MUTANT_AND_REF,
-        Wheat1() to TestType.MUTANT_AND_REF,
-        Wheat2() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
-        OatsValidTest2() to TestType.REF,
+        OatsValidTest2() to TestType.MUTANT_AND_REF,
         OatsValidTest3() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
-        PlantationLateHarvestGrape() to TestType.REF,
-        LateAppleHarvestTest() to TestType.REF,
+        PlantationLateHarvestGrape() to TestType.MUTANT_AND_REF,
+        LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -137,7 +134,7 @@ object SystemTestRegistration {
         Apple3() to TestType.MUTANT_AND_REF,
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
-        Apple6() to TestType.REF,
+        Apple6() to TestType.MUTANT_AND_REF,
 
         AnimalDamage0() to TestType.REF,
 
@@ -181,8 +178,8 @@ object SystemTestRegistration {
         CloudStuckAndNextActionCheck() to TestType.MUTANT_AND_REF,
         CheckDissipateParser() to TestType.MUTANT_AND_REF, // check parser
         CheckingParser1() to TestType.MUTANT_AND_REF,
-        MachineActions1() to TestType.REF,
-        MachineActions2() to TestType.REF,
+        MachineActions1() to TestType.MUTANT_AND_REF,
+        MachineActions2() to TestType.MUTANT_AND_REF,
         CloudDuration() to TestType.MUTANT_AND_REF,
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
