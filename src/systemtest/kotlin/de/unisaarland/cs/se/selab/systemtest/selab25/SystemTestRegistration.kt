@@ -29,6 +29,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -107,12 +108,13 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
-        Wheat0() to TestType.REF,
+        Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
+        OatsValidTest() to TestType.REF,
 
-        PlantationResetCheck() to TestType.REF,
-        PlantationResetCheckTick18() to TestType.REF,
+        PlantationResetCheck() to TestType.MUTANT_AND_REF,
+        PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
@@ -161,11 +163,10 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudCreation1() to TestType.REF,
-        CheckCloudCreation3() to TestType.REF,
+        CheckCloudCreation1() to TestType.MUTANT_AND_REF,
+        CheckCloudCreation3() to TestType.MUTANT_AND_REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
-        CheckCloudCreation2() to TestType.REF,
 
         PlantationDue() to TestType.MUTANT_AND_REF,
         MachineReturnToDIFFShed() to TestType.MUTANT_AND_REF,
