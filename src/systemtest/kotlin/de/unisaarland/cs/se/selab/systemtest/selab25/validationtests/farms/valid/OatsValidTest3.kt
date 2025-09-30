@@ -21,9 +21,6 @@ class OatsValidTest3 : ExampleSystemTestExtension() {
     override suspend fun run() {
         // Initialization
         assertEventually(
-            "[INFO] Initialization Info: small_map_oats.json successfully parsed and validated."
-        )
-        assertEventually(
             "[INFO] Initialization Info: farm_small_map_oats_v2.json successfully parsed and validated."
         )
         assertEventually(
@@ -75,6 +72,10 @@ class OatsValidTest3 : ExampleSystemTestExtension() {
         )
         assertEventually(
             "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 50239 g of OAT."
+        )
+        // tick 18
+        assertEventually(
+            "[INFO] Harvest Estimate: Harvest estimate on tile 7 changed to 0 g of OAT."
         )
         // statistics
         assertEventually(

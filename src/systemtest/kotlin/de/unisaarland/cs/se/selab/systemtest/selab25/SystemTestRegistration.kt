@@ -6,12 +6,14 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissi
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.AnimalDamage0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple3
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple4
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple5
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple6
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -111,17 +113,33 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
+
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.REF,
-        OatsValidTest3() to TestType.REF,
+        OatsValidTest3() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.REF,
+        LateAppleHarvestTest() to TestType.REF,
+
+        Wheat0() to TestType.MUTANT_AND_REF,
+        Wheat1() to TestType.MUTANT_AND_REF,
+        Wheat2() to TestType.MUTANT_AND_REF,
+
+        Apple0() to TestType.MUTANT_AND_REF,
+        Apple1() to TestType.MUTANT_AND_REF,
+        Apple2() to TestType.MUTANT_AND_REF,
+        Apple3() to TestType.MUTANT_AND_REF,
+        Apple4() to TestType.MUTANT_AND_REF,
+        Apple5() to TestType.MUTANT_AND_REF,
+        Apple6() to TestType.REF,
+
+        AnimalDamage0() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -253,12 +271,6 @@ object SystemTestRegistration {
         CloudMovementTest() to TestType.MUTANT_SIM,
         FarmActionsTest() to TestType.MUTANT_SIM,
         PumpkinLifeCycleTest() to TestType.MUTANT_SIM,
-        Apple0() to TestType.MUTANT_SIM,
-        Apple1() to TestType.MUTANT_SIM,
-        Apple2() to TestType.MUTANT_SIM,
-        Apple3() to TestType.MUTANT_SIM,
-        Apple4() to TestType.MUTANT_SIM,
-        Apple5() to TestType.MUTANT_SIM,
         FarmComplexAction() to TestType.MUTANT_SIM,
         LateSowingPlanPenalty() to TestType.MUTANT_AND_REF,
         // StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
