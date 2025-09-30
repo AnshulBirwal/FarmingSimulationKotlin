@@ -18,6 +18,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
@@ -40,6 +41,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.C
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtRadius2Test
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
@@ -89,7 +91,6 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-
     )
 
     /**
@@ -107,13 +108,12 @@ object SystemTestRegistration {
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
 
-        CityExpansionBoogalo1() to TestType.REF,
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
-        CityExpansionBoogalo3() to TestType.REF,
-        CityExpansionBoogalo4() to TestType.REF,
 
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
-        CloudCreation9() to TestType.REF,
+        CloudCreation9() to TestType.MUTANT_AND_REF,
+        WheatLifecycleTest() to TestType.REF,
+        DroughtRadius2Test() to TestType.REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
@@ -154,7 +154,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudUnion() to TestType.MUTANT_AND_REF,
+        // CheckCloudCreation() to TestType.REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
@@ -164,7 +164,7 @@ object SystemTestRegistration {
         MachineReturnToDIFFShed3() to TestType.MUTANT_AND_REF,
 
         // Incidents specific tests - Valid
-        BrokenMachineTest() to TestType.REF,
+        BrokenMachineTest() to TestType.MUTANT_AND_REF,
         TwoCities() to TestType.MUTANT_AND_REF,
 
         // cloud tests

@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
-import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -66,15 +65,14 @@ class Drought(
         Logger.logIncident(this, changedTiles)
     }
     private fun applyDroughtToField(tile: Tile): Boolean {
-        if (tile.plant == null && tile.soilMoisture == 0) return false
+        // if (tile.plant == null && tile.soilMoisture == 0) return false
 
         tile.soilMoisture = 0
         // tile.plant?.currentHarvestEstimate = 0
 
-        if (tile.plant is FieldPlant) {
-            // val field = tile.plant as? FieldPlant
-            tile.fallowUntil = tick() + Config.FALLOW_TIME
-        }
+        // val field = tile.plant as? FieldPlant
+        tile.fallowUntil = tick() + Config.FALLOW_TIME
+
         tile.incidentsApplied.add(this)
         // tile.plant = null
         return true
