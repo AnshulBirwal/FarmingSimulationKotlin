@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissi
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
-import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.AnimalDamage0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.AnimalDamage1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple1
@@ -130,10 +129,6 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
-        AnimalDamage0() to TestType.REF,
-        AnimalDamage1() to TestType.REF,
-        DroughtEffect0() to TestType.REF,
-
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.MUTANT_AND_REF,
@@ -162,6 +157,8 @@ object SystemTestRegistration {
         Apple6() to TestType.MUTANT_AND_REF,
 
         BeeEffect0() to TestType.MUTANT_AND_REF,
+        AnimalDamage1() to TestType.MUTANT_AND_REF,
+        DroughtEffect0() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -173,6 +170,7 @@ object SystemTestRegistration {
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
+        CatchMatlabMutant() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
         SwissArmyKnifeTest() to TestType.MUTANT_SIM,
         BigBadWolfTest() to TestType.MUTANT_AND_REF,
