@@ -19,6 +19,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -45,7 +46,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.SwissArmyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -67,6 +67,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.H
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoBackyardTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -149,6 +150,7 @@ object SystemTestRegistration {
         InvalidFarm2() to TestType.REF,
         InvalidFarm3() to TestType.REF,
         InvalidFarm4() to TestType.REF,
+        Potato() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -166,8 +168,8 @@ object SystemTestRegistration {
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.MUTANT_AND_REF,
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
-        FullSimulationPotato() to TestType.REF,
-        FullSimulationPumpkin() to TestType.REF,
+        FullSimulationPotato() to TestType.MUTANT_AND_REF,
+        FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -220,7 +222,7 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-
+        NoBackyardTest() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
 
         DroughtTest() to TestType.MUTANT_AND_REF,
@@ -419,6 +421,16 @@ object SystemTestRegistration {
                 throw SystemTestAssertionError("Expected '${expected[i]}' but got '$nextLine'")
             }
             assertCurrentLine(expected[i])
+        }
+    }
+
+    suspend fun SystemTest.skipUntilString(startString: String): String {
+        val line: String = getNextLine()
+            ?: throw SystemTestAssertionError("End of log reached when there should be more.")
+        return if (line.startsWith(startString)) {
+            line
+        } else {
+            skipUntilString(startString)
         }
     }
 
