@@ -100,8 +100,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
         now: Int
     ): Boolean = when (action) {
         ActionType.IRRIGATING -> isIrrigationMissedNow(tile, plant)
-        ActionType.WEEDING -> isWeedingMissedNow(plant, now)
-        ActionType.MOWING -> isMowingMissedNow(plant)
+        ActionType.WEEDING -> isWeedingMissedNow(plant, now, tile)
+        ActionType.MOWING -> isMowingMissedNow(tile, plant)
         ActionType.CUTTING -> isCuttingMissedNow(plant)
         ActionType.HARVESTING -> isHarvestMissedNow(plant.type)
         // SOWING is intentionally not logged; anything else is not considered missed.
@@ -125,11 +125,11 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
 // weeding
 
-    private fun isWeedingMissedNow(plant: Plant, now: Int): Boolean {
+    private fun isWeedingMissedNow(plant: Plant, now: Int, tile: Tile): Boolean {
         val fp = plant as? FieldPlant ?: return false
         val sowTick = fp.lastSowed
         if (sowTick < 0) return false
-        if (fp.currentHarvestEstimate == 0) return false
+        if (fp.currentHarvestEstimate == 0 || tile.soilMoisture == 0) return false
 
         // If today is one of the required weeding offsets and it wasn't done, it's missed now.
         val offset = now - sowTick
@@ -138,9 +138,9 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
 // mowing
 
-    private fun isMowingMissedNow(plant: Plant): Boolean {
+    private fun isMowingMissedNow(tile: Tile, plant: Plant): Boolean {
         if (plant !is PlantationPlant) return false
-        val isPlantGone = plant.currentHarvestEstimate == 0
+        val isPlantGone = plant.currentHarvestEstimate == 0 || tile.soilMoisture == 0
         if (isPlantGone) return false
         val yearTick = Simulation.getYearTick()
         val ticks = plant.type.periods.mowing

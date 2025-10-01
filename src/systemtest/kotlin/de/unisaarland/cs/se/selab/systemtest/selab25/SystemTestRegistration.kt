@@ -28,6 +28,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.InvalidFarm1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.DifferentSowingTile
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
@@ -38,12 +39,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsTwoMachines
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest5
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.SwissArmyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -142,12 +144,18 @@ object SystemTestRegistration {
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
 
+        InvalidFarm0() to TestType.REF,
+        InvalidFarm1() to TestType.REF,
+        InvalidFarm2() to TestType.REF,
+        InvalidFarm3() to TestType.REF,
+        InvalidFarm4() to TestType.REF,
+
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.MUTANT_AND_REF,
         OatsValidTest3() to TestType.MUTANT_AND_REF,
         OatsValidTest4() to TestType.MUTANT_AND_REF,
-        OatsValidTest5() to TestType.MUTANT_AND_REF,
+        OatsTwoMachines() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
@@ -158,6 +166,8 @@ object SystemTestRegistration {
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.MUTANT_AND_REF,
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
+        FullSimulationPotato() to TestType.REF,
+        FullSimulationPumpkin() to TestType.REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
