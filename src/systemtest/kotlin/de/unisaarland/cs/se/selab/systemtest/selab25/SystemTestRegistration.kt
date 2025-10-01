@@ -129,7 +129,6 @@ object SystemTestRegistration {
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
         AnimalDamage0() to TestType.REF,
-        BeeEffect0() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -157,6 +156,8 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
+
+        BeeEffect0() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -214,8 +215,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudCreation1() to TestType.MUTANT_AND_REF,
-        CheckCloudCreation3() to TestType.MUTANT_AND_REF,
+        CheckCloudCreationFullMove() to TestType.MUTANT_AND_REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
