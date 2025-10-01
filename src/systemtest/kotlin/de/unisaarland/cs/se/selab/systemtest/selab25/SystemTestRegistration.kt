@@ -17,6 +17,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple6
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.BeeEffect0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
@@ -58,6 +59,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.HarvestThenDroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -131,8 +134,7 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
-        Continue0() to TestType.REF,
-        Continue1() to TestType.REF,
+        Continue2() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -143,6 +145,8 @@ object SystemTestRegistration {
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
+        NineCloudMerge() to TestType.REF,
+        SwapTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -164,6 +168,8 @@ object SystemTestRegistration {
         BeeEffect0() to TestType.MUTANT_AND_REF,
         AnimalDamage1() to TestType.MUTANT_AND_REF,
         DroughtEffect0() to TestType.MUTANT_AND_REF,
+        Continue0() to TestType.MUTANT_AND_REF,
+        Continue1() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -172,6 +178,7 @@ object SystemTestRegistration {
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
+        NineCloudMergeRadius2() to TestType.REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
