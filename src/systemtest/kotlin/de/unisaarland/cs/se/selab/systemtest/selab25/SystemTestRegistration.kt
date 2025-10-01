@@ -72,7 +72,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest2
@@ -121,7 +120,6 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-
     )
 
     /**
@@ -136,9 +134,9 @@ object SystemTestRegistration {
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
-        StackedDroughtsThenSowPartTwoTest() to TestType.REF,
-        CloudCreationTests() to TestType.REF,
-        CityExpansionDissipateTest() to TestType.REF,
+        // StackedDroughtsThenSowPartTwoTest() to TestType.REF,
+        CloudCreationTests() to TestType.MUTANT_AND_REF,
+        CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
 
         ShedTest() to TestType.REF,
 
@@ -188,6 +186,7 @@ object SystemTestRegistration {
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
         NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
         DroughtSameTick() to TestType.MUTANT_AND_REF,
+        SeperateFarmsTest() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,

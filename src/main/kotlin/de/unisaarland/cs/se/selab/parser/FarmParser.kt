@@ -344,11 +344,11 @@ class FarmParser(private var data: SimulationData) {
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
 //                .filter { it.category == TileCategory.FIELD }
-                .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
+                .filter { it.category == TileCategory.FIELD }
                 .toMutableList()
         }
 
-        if (fields.isEmpty()) {
+        if (fields.isEmpty() || fields.none { it.farmId == farmId }) {
             return null
         }
 
