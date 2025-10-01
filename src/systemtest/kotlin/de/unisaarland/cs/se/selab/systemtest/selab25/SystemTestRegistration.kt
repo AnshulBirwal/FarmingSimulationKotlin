@@ -46,6 +46,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.SwissArmyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -64,6 +65,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.HarvestThenDroughtTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MowingNeedReset
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
@@ -135,6 +137,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        MowingNeedReset() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
@@ -144,13 +147,14 @@ object SystemTestRegistration {
 
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
+        SwissArmyTest() to TestType.REF,
 
-        InvalidFarm0() to TestType.REF,
         InvalidFarm1() to TestType.REF,
-        InvalidFarm2() to TestType.REF,
-        InvalidFarm3() to TestType.REF,
-        InvalidFarm4() to TestType.REF,
-        Potato() to TestType.REF,
+
+        InvalidFarm0() to TestType.MUTANT_AND_REF,
+        InvalidFarm3() to TestType.MUTANT_AND_REF,
+        InvalidFarm4() to TestType.MUTANT_AND_REF,
+        Potato() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
