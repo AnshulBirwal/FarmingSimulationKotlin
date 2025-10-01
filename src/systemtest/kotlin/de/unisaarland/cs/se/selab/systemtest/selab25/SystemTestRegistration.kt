@@ -62,7 +62,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -132,7 +134,7 @@ object SystemTestRegistration {
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
-        LateGrapeHarvestTest() to TestType.REF,
+        LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -151,7 +153,7 @@ object SystemTestRegistration {
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
 
-        AnimalDamage0() to TestType.MUTANT_AND_REF,
+        AnimalDamage0() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -164,7 +166,9 @@ object SystemTestRegistration {
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
-        SwissArmyKnifeTest() to TestType.MUTANT_AND_REF,
+        SwissArmyKnifeTest() to TestType.MUTANT_SIM,
+        BigBadWolfTest() to TestType.REF,
+        // SwissArmyKnifeTest() to TestType.REF,
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.MUTANT_AND_REF,
@@ -185,6 +189,8 @@ object SystemTestRegistration {
         StackedDroughtsTest() to TestType.MUTANT_AND_REF,
         StackedDroughtsTest2() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecTest() to TestType.MUTANT_AND_REF,
+        StackedDroughtsThenSowTest2() to TestType.REF,
+        StackedDroughtsThenSowPartTwoTest2() to TestType.REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,
