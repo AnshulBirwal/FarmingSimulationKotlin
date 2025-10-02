@@ -19,7 +19,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Oat0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Plantation0ShouldFail
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.PlantationZero
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato1
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Pumpkin0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -71,7 +77,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.M
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoBackyardTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -139,8 +145,10 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        MowingNeedReset() to TestType.REF,
-        MowingGrape() to TestType.REF,
+        PlantationZero() to TestType.REF,
+        Plantation0ShouldFail() to TestType.REF,
+        MowingNeedReset() to TestType.MUTANT_AND_REF,
+        MowingGrape() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
@@ -152,11 +160,19 @@ object SystemTestRegistration {
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
         SwissArmyTest() to TestType.MUTANT_AND_REF,
         NIMBYTest() to TestType.MUTANT_AND_REF,
-        DoubleHarvestTest() to TestType.REF,
+        DoubleHarvestTest() to TestType.MUTANT_AND_REF,
 
-        InvalidFarm1() to TestType.REF,
+        Potato0() to TestType.REF,
+        Oat0() to TestType.REF,
+        Pumpkin0() to TestType.REF,
+        Potato1() to TestType.REF,
+//        Oat1() to TestType.REF,
+//        Pumpkin1() to TestType.REF,
+//        Wheat10() to TestType.REF,
 
+        NoInitialVillageNearby() to TestType.MUTANT_AND_REF,
         InvalidFarm0() to TestType.MUTANT_AND_REF,
+        InvalidFarm1() to TestType.MUTANT_AND_REF,
         InvalidFarm3() to TestType.MUTANT_AND_REF,
         InvalidFarm4() to TestType.MUTANT_AND_REF,
         Potato() to TestType.MUTANT_AND_REF,
@@ -232,7 +248,7 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-        NoBackyardTest() to TestType.MUTANT_AND_REF,
+        NoInitialVillageNearby() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         TakeOverTest() to TestType.MUTANT_AND_REF,
 
