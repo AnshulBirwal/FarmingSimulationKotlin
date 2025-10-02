@@ -451,19 +451,6 @@ class MapParserTest {
             assertTrue(result, "it should succeed")
         }
 
-//        @Test
-//        fun `small map `() {
-//            val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
-//            val jsonString = Files.readString(path)
-//
-//            val simulationData = SimulationData()
-//            val parser = MapParser(simulationData)
-//
-//            val result = parser.parse(jsonString)
-//
-//            assertTrue(result, "it should succeed")
-//        }
-
         @Test
         fun `Dont grow on square FIELD Plant (road )`() {
             val json = """
@@ -945,6 +932,245 @@ class MapParserTest {
         }
             """.trimIndent()
             assertFalse(quickParse(json), "MapParser should not allow negative tile id for FOREST")
+        }
+
+        @Test
+        fun `meadow with capacity should fail`() {
+            val json = """{
+                "tiles": [
+                  { "id": 1, "coordinates": {"x": 3,"y":3}, "category": "MEADOW", "capacity": 1000, "airflow": false }
+                ]
+               }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `airflow false but direction exists should fail`() {
+            val json = """{
+                "tiles": [
+                  { "id": 1, "coordinates": {"x": 0,"y":0}, "category": "FIELD", "farm": 0,
+                    "capacity": 1000, "possiblePlants":["WHEAT"], "airflow": false, "direction": "90" }
+                ]
+            }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `meadow with shed should fail`() {
+            val json = """{
+                "tiles": [
+                  { "id": 1, "coordinates": {"x": 3,"y":3}, 
+                  "category": "MEADOW", "shed": true, "airflow": false }
+                ]
+            }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `plantation with invalid plant type`() {
+            val json = """{
+            "tiles": [
+              { "id": 1, "coordinates": {"x": 0,"y":0}, "category": "PLANTATION", "farm": 0,
+                "capacity": 1000, "plant": "POTATO", "airflow": false }
+                ]
+            }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `field with zero capacity should fail`() {
+            val json = """{
+        "tiles": [
+          { "id": 0, "coordinates": {"x":0,"y":0}, "category":"FIELD",
+            "farm":0, "capacity":0, "possiblePlants":["WHEAT"], "airflow":false }
+        ]
+    }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `plantation missing plant property should fail`() {
+            val json = """{
+            "tiles": [
+              { "id": 1, "coordinates": {"x":0,"y":0}, "category":"PLANTATION",
+                "farm":0, "capacity":5000, "airflow":false }
+                    ]
+        }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `even odd coordinates should fail`() {
+            val json = """{
+                "tiles": [
+                  { "id": 2, "coordinates": {"x":2,"y":1}, "category":"FIELD",
+                    "farm":0, "capacity":5000, "possiblePlants":["WHEAT"], "airflow":false }
+                ]
+            }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `field with zero capacity should fail `() {
+            val json = """{
+                "tiles": [
+                  { "id": 0, "coordinates": {"x":0,"y":0}, "category":"FIELD",
+                    "farm":0, "capacity":0, "possiblePlants":["WHEAT"], "airflow":false }
+                ]
+            }"""
+            assertFalse(quickParse(json))
+        }
+
+        @Test
+        fun `airflow true but direction not valid for tile parity`() {
+            val json = """{
+              "tiles": [
+                { "id": 0, "coordinates":{"x":1,"y":1}, "category":"FARMSTEAD",
+                  "farm":0, "shed":true,
+                  "airflow": true, "direction": "0" }
+              ]
+            }"""
+            assertFalse(quickParse(json), "Should fail because FARMSTEAD (odd,odd) allows only diagonal directions")
+        }
+
+        @Test
+        fun `airflow true but direction is invalid degree`() {
+            val json = """{
+              "tiles": [
+                { "id": 0, "coordinates":{"x":0,"y":0}, "category":"FIELD",
+                  "farm":0, "capacity":1000, "possiblePlants":["WHEAT"],
+                  "airflow": true, "direction": "999" }
+              ]
+            }"""
+            assertFalse(quickParse(json), "Should fail because 999 is not a valid direction")
+        }
+
+        @Test
+        fun `field missing farm id should fail`() {
+            val json = """{
+              "tiles": [
+                { "id": 0, "coordinates":{"x":0,"y":0}, 
+                  "category":"FIELD", "capacity":5000,
+                  "possiblePlants":["WHEAT"], "airflow":false }
+              ]
+            }"""
+            assertFalse(quickParse(json), "FIELD must always belong to a farm")
+        }
+
+        @Test
+        fun `village with airflow property should fail`() {
+            val json = """{
+              "tiles": [
+                { "id": 0, "coordinates":{"x":1,"y":1}, "category":"VILLAGE", "airflow": true, "direction":"90" }
+              ]
+            }"""
+            assertFalse(quickParse(json), "Village must not have airflow")
+        }
+
+        @Nested
+        inner class Inside {
+            @Test
+            fun `field with invalid possible plant should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 1, "coordinates":{"x":0,"y":0}, 
+                      "category":"FIELD", 
+                      "farm":0, 
+                      "capacity":5000, 
+                      "possiblePlants":["APPLE"], 
+                      "airflow":false }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "FIELD should not accept invalid possiblePlants")
+            }
+
+            @Test
+            fun `farmstead missing shed property should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 2, "coordinates":{"x":1,"y":1}, 
+                      "category":"FARMSTEAD", 
+                      "farm":0, 
+                      "airflow":false }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "FARMSTEAD must explicitly define shed property")
+            }
+
+            @Test
+            fun `farmstead without farm should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 1, "coordinates": {"x":1,"y":1},
+                      "category": "FARMSTEAD",
+                      "shed": true,
+                      "airflow": false
+                    }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "FARMSTEAD without farm must be invalid")
+            }
+
+            @Test
+            fun `field without farm should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 2, "coordinates": {"x":0,"y":0},
+                      "category": "FIELD",
+                      "capacity": 5000,
+                      "possiblePlants": ["WHEAT"],
+                      "airflow": false
+                    }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "FIELD without farm must be invalid")
+            }
+
+            @Test
+            fun `plantation without farm should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 3, "coordinates": {"x":0,"y":0},
+                      "category": "PLANTATION",
+                      "capacity": 5000,
+                      "plant": "APPLE",
+                      "airflow": false
+                    }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "PLANTATION without farm must be invalid")
+            }
+
+            @Test
+            fun `plantation without airflow `() {
+                val json = """{
+                  "tiles": [
+                    { "id": 3, "coordinates": {"x":0,"y":0},
+                      "category": "PLANTATION",
+                      "capacity": 5000,
+                      "farm":0,
+                      "plant": "APPLE",
+                      
+                    }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "PLANTATION without farm must be invalid")
+            }
+
+            @Test
+            fun `farmstead without airflow should fail`() {
+                val json = """{
+                  "tiles": [
+                    { "id": 1, "coordinates": {"x":1,"y":1},
+                      "category": "FARMSTEAD",
+                      "farm":0,
+                      "shed": true,
+                      
+                    }
+                  ]
+                }"""
+                assertFalse(quickParse(json), "FARMSTEAD without farm must be invalid")
+            }
         }
     }
 }

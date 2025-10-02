@@ -14,6 +14,7 @@ import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Test
 import java.nio.file.Files
@@ -129,6 +130,24 @@ class MachineHandlerTest {
         val farmJson = Files.readString(farmPath)
         val farmParser = FarmParser(data)
         assertTrue(farmParser.parse(farmJson))
+    }
+
+    @Test
+    fun `Parsing Test for further map Tests`() {
+        val map: String = "testConfig/small_map_oats"
+        val mapPath = Paths.get("src/systemtest/resources/$map.json")
+        val farm = "farm_json/farm_small_map_oats"
+        val farmPath = Paths.get("src/systemtest/resources/$farm.json")
+
+        val mapJson = Files.readString(mapPath)
+
+        val data = SimulationData()
+
+        val mapParser = MapParser(data)
+        assertTrue(mapParser.parse(mapJson), "Map parsing failed.")
+        val farmJson = Files.readString(farmPath)
+        val farmParser = FarmParser(data)
+        assertTrue(farmParser.parse(farmJson), "Farm parsing failed.")
     }
     // check multiple sheds
 
@@ -357,5 +376,73 @@ class MachineHandlerTest {
         val egTask2 = Task(ActionType.CUTTING, PlantType.CHERRY, tile8)
         val resultMachine2 = mH.getPossibleMachine(mutableListOf(machine, otherFarmMachine), egTask2, 14)
         assertNull(resultMachine2, "No possible machine for this planType")
+    }
+
+    @Test
+    fun `Machine actions Harvesting`() {
+        assertTrue(mapParser.parse(mapJson), "Map parsing failed.")
+        assertTrue(farmParser.parse(farmJson), "Farm parsing failed.")
+
+        val task = Task(ActionType.HARVESTING, PlantType.CHERRY, newData.tilesById[8]!!)
+
+        mH.tickActions(newData.farmsById[0]!!, mutableListOf(task), 14)
+        assertEquals(0, newData.tilesById[8]?.plant?.currentHarvestEstimate)
+    }
+
+    // Machine actions
+    val newMap: String = "testConfig/small_map_unit"
+    val newFarm: String = "farm_json/farm_small_map_unit"
+    val newMapPath: Path = Paths.get("src/systemtest/resources/$newMap.json")
+    val newFarmPath: Path = Paths.get("src/systemtest/resources/$newFarm.json")
+    val newDataNew = SimulationData()
+    val newMapJson: String = Files.readString(newMapPath)
+    val newFarmJson: String = Files.readString(newFarmPath)
+    val newMapParser = MapParser(newDataNew)
+    val newFarmParser = FarmParser(newDataNew)
+
+    @Test
+    fun `Machine actions IRRIGATING`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile = newDataNew.tilesById[1] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[0] ?: error("Farm not found.") // detekt suggestion
+        val task = Task(ActionType.IRRIGATING, PlantType.APPLE, tile)
+
+        mH.tickActions(farm, mutableListOf(task), 9)
+        assertEquals(1000, newDataNew.tilesById[1]?.soilMoisture)
+    }
+
+    @Test
+    fun `Machine actions Cutting`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile = newDataNew.tilesById[1] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[0] ?: error("Farm not found.") // detekt suggestion
+        val task = Task(ActionType.CUTTING, PlantType.APPLE, tile)
+        val tick = PlantType.APPLE.periods.cutting.min()
+        mH.tickActions(farm, mutableListOf(task), tick)
+        val plantTile = newDataNew.tilesById[1]?.plant ?: error("no plant")
+        val appleTile = plantTile as PlantationPlant
+        assertEquals(tick, appleTile.lastCut)
+    }
+
+    @Test
+    fun `Machine actions Mowing`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile2 = newDataNew.tilesById[2] ?: error("Tile not found.")
+        val tile14 = newDataNew.tilesById[14] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[1] ?: error("Farm not found.") // detekt suggestion
+        val task1 = Task(ActionType.SOWING, PlantType.WHEAT, tile2)
+        val task2 = Task(ActionType.SOWING, PlantType.WHEAT, tile14)
+        val tick = PlantType.WHEAT.periods.sowing.min()
+        mH.tickActions(farm, mutableListOf(task1, task2), tick)
+        val fieldTile1 = tile2.plant ?: error("no plant")
+        val fieldTile2 = tile14.plant ?: error("no plant")
+        assertEquals(PlantType.WHEAT, fieldTile1.type)
+        assertEquals(PlantType.WHEAT, fieldTile2.type)
     }
 }
